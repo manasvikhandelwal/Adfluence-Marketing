@@ -9,6 +9,40 @@
    1. WEBSITE SETTINGS
 ===================================================== */
 
+function openWebsiteGate() {
+    const gate = document.getElementById("gateScreen");
+    const enterButton = document.getElementById("enterWebsite");
+
+    if (!gate || !enterButton) {
+        return;
+    }
+
+    document.body.style.overflow = "hidden";
+
+    enterButton.addEventListener("click", function () {
+        if (gate.classList.contains("gate-open")) {
+            return;
+        }
+
+        gate.classList.add("gate-open");
+
+        window.setTimeout(function () {
+            gate.classList.add("gate-finished");
+            document.body.style.overflow = "";
+
+            window.setTimeout(function () {
+                gate.remove();
+            }, 700);
+        }, 1800);
+    }, { once: true });
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", openWebsiteGate);
+} else {
+    openWebsiteGate();
+}
+
 (function () {
 
     const CFG = {
@@ -1093,46 +1127,6 @@
 })();
 
 
-
-/* =========================================
-   CINEMATIC GATE OPENING FUNCTION
-========================================= */
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const gate = document.getElementById("gateScreen");
-    const enterButton = document.getElementById("enterWebsite");
-
-    if (!gate || !enterButton) {
-        return;
-    }
-
-    // Prevent scrolling while the gate is visible
-    document.body.style.overflow = "hidden";
-
-    // Open the gate when ENTER is clicked
-    enterButton.addEventListener("click", function () {
-
-        gate.classList.add("gate-open");
-
-        // Wait for the doors to open
-        setTimeout(function () {
-
-            gate.classList.add("gate-finished");
-
-            // Allow scrolling on the homepage
-            document.body.style.overflow = "";
-
-            // Remove the entrance from the page
-            setTimeout(function () {
-                gate.remove();
-            }, 700);
-
-        }, 1800);
-
-    });
-
-});
 
 /* =====================================
    YSL LIBRE GALLERY OPEN / CLOSE
