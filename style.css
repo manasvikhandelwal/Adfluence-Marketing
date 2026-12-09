@@ -6,7 +6,7 @@
    --------------------------------------------------------- */
 
 :root {
-    color-scheme:dark;
+    color-scheme:only dark;
     --bg:#130E2B;
     --bg2:#1D1542;
     --ink:#F7F2FF;
