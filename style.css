@@ -42,6 +42,13 @@ body {
     background-attachment:fixed
 }
 
+@media(max-width:760px) {
+    body {
+        background:radial-gradient(900px 600px at 85% -5%,rgba(139,107,255,.35),transparent 60%),var(--bg);
+        background-attachment:fixed
+    }
+}
+
 body::before {
     content:"";
     position:fixed;
